@@ -1,46 +1,44 @@
-######################################################
-# HCP Provider Variables
-######################################################
-
-variable "hcp_project_id" {
-  description = "hcp project id"
-  type        = string
-  default     = ""
+variable "region" {
+  description = "The region where the resources are created."
+  default     = "ap-southeast-1"
 }
 
-variable "hcp_client_id" {
-  description = "hcp client id"
-  type        = string
-  default     = ""
+#############################################################
+# boundary VPC Variables
+#############################################################
+
+variable "boundary_vpc_address_space" {
+  description = "The CIDR block for the boundary VPC."
+  default     = "10.0.0.0/16"
 }
 
-variable "hcp_client_secret" {
-  description = "hcp client secret"
-  type        = string
-  default     = ""
+variable "boundary_prefix" {
+  description = "The prefix for the boundary resources."
+  default     = "boundary"
 }
 
-######################################################
-# HCP Boundary Variables
-######################################################
-
-variable "boundary_user" {
-  type    = string
-  default = "admin"
+variable "boundary_environment" {
+  description = "The environment for the boundary resources."
+  default     = "dev"
 }
 
-variable "boundary_cluster_id" {
-  description = "The ID of the HCP Boundary cluster"
-  type        = string
-  default     = "aws-hcp-boundary-cluster"
+variable "boundary_public_subnet_cidr" {
+  description = "The CIDR block for the boundary public subnets."
+  default     = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
 }
 
-variable "tier" {
-  description = "The tier of the HCP Boundary cluster"
-  type        = string
-  default     = "Standard"
-  validation {
-    condition     = contains(["Standard", "Plus"], var.tier)
-    error_message = "The tier must be either 'Standard' or 'Plus'."
-  }
+variable "boundary_private_subnet_cidr" {
+  description = "The CIDR block for the boundary private subnets."
+  default     = ["10.0.253.0/24", "10.0.254.0/24", "10.0.255.0/24"]
+}
+
+variable "boundary_worker_type" {
+  description = "Specifies the Boundary Worker instance type."
+  default     = "t2.micro"
+}
+
+
+variable "bastion_instance_type" {
+  description = "Specifies the Bastion instance type."
+  default     = "t2.micro"
 }
